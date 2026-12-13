@@ -22,10 +22,11 @@ class TestStack(unittest.TestCase):
     def test_02_push(self):
         counter = 1
         for data in self.stack_test_data:
-            self.stack_object_empty.push(data)
+            self.assertIs(self.stack_object_empty.push(data), True)
             self.assertEqual(self.stack_object_empty.size_stack(), counter)
             counter += 1
-        # TODO
+
+        self.assertIs(self.stack_object_full.push('1'), False)
 
     def test_03_pop(self):
         for i in range(2, -1, -1):
