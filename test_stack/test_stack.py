@@ -18,3 +18,11 @@ class TestStack(unittest.TestCase):
         self.assertEqual(self.stack_object_empty.size_stack(), 0)
         self.assertEqual(self.stack_object_part_full.size_stack(), 1)
         self.assertEqual(self.stack_object_full.size_stack(), 3)
+
+    def test_02_push(self):
+        counter = 1
+        for data in self.stack_test_data:
+            self.stack_object_empty.push(data)
+            self.assertEqual(self.stack_object_empty.size_stack(), counter)
+            counter += 1
+        # TODO
