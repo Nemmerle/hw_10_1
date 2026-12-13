@@ -38,10 +38,12 @@ class TestStack(unittest.TestCase):
     def test_04_is_empty(self):
         self.assertIs(self.stack_object_empty.is_empty(), True)
         self.assertIs(self.stack_object_part_full.is_empty(), False)
+        self.assertIs(self.stack_object_full.is_empty(), False)
 
     def test_05_is_full(self):
-        self.assertIs(self.stack_object_full.is_full(), True)
         self.assertIs(self.stack_object_empty.is_full(), False)
+        self.assertIs(self.stack_object_part_full.is_full(), False)
+        self.assertIs(self.stack_object_full.is_full(), True)
 
     def test_06_clear_stack(self):
         self.stack_object_full.clear_stack()
@@ -49,6 +51,7 @@ class TestStack(unittest.TestCase):
 
     def test_07_get_data(self):
         self.assertEqual(self.stack_object_full.get_data(1), self.stack_test_data[1])
+        self.assertEqual(self.stack_object_full.get_data(-1), 'Out of range')
         self.assertEqual(self.stack_object_empty.get_data(1), 'Out of range')
 
     def test_08_counter_int(self):
