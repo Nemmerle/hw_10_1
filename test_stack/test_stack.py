@@ -34,3 +34,6 @@ class TestStack(unittest.TestCase):
         self.assertIsNone(self.stack_object_empty.pop())
         # TODO
 
+    def test_04_is_empty(self):
+        self.assertIs(self.stack_object_empty.is_empty(), True)
+        self.assertIs(self.stack_object_part_full.is_empty(), False)
