@@ -69,11 +69,11 @@ class Stack:
         return counter
 
 
-if __name__ == '__main__':
-    stack = Stack()
-    stack.push(1)
-    stack.push("sta")
-    stack.push(2)
-    stack.push(2.5)
-    stack.push("sta")
-    print(stack.counter_int())
+# if __name__ == '__main__':
+#     stack = Stack()
+#     stack.push(1)
+#     stack.push("sta")
+#     stack.push(2)
+#     stack.push(2.5)
+#     stack.push("sta")
+#     print(stack.counter_int())
