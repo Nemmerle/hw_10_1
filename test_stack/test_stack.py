@@ -41,3 +41,8 @@ class TestStack(unittest.TestCase):
     def test_05_is_full(self):
         self.assertIs(self.stack_object_full.is_full(), True)
         self.assertIs(self.stack_object_empty.is_full(), False)
+
+    def test_06_clear_stack(self):
+        self.stack_object_full.clear_stack()
+        self.assertEqual(self.stack_object_full.size_stack(), 0)
+
