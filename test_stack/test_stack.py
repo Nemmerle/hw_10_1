@@ -37,3 +37,7 @@ class TestStack(unittest.TestCase):
     def test_04_is_empty(self):
         self.assertIs(self.stack_object_empty.is_empty(), True)
         self.assertIs(self.stack_object_part_full.is_empty(), False)
+
+    def test_05_is_full(self):
+        self.assertIs(self.stack_object_full.is_full(), True)
+        self.assertIs(self.stack_object_empty.is_full(), False)
