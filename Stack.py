@@ -63,7 +63,7 @@ class Stack:
         counter = 0
         stack_item = self.top
         while stack_item:
-            if isinstance(stack_item.data, int):
+            if isinstance(stack_item.data, int) and not isinstance(stack_item.data, bool):
                 counter += 1
             stack_item = stack_item.next_node
         return counter
