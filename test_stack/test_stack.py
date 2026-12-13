@@ -5,12 +5,16 @@ from Stack import Stack, Node
 
 class TestStack(unittest.TestCase):
     def setUp(self):
-        self.stack_object = Stack(stack_size=5)
-        self.stack_test_data = (1, 2.5, False, (), 'sta')
+        self.stack_test_data = ('1', 2.5, None, (), 'sta', False, ['test'], 3, 3, 5)
+        self.stack_object_empty = Stack(stack_size=len(self.stack_test_data))
+
+        self.stack_object_part_full = Stack(stack_size=2, top=Node(1, None))
+
+        self.node_object_1 = Node('1', None)
+        self.node_object_2 = Node(2.5, self.node_object_1)
+        self.stack_object_full = Stack(stack_size=3, top=Node(None, self.node_object_2))
 
     def test_01_size_stack(self):
-        self.assertEqual(self.stack_object.size_stack(), 0)
-        self.stack_object.push(self.stack_test_data[0])
-        self.assertEqual(self.stack_object.size_stack(), 1)
-        self.stack_object.pop()
-        self.assertEqual(self.stack_object.size_stack(), 0)
+        self.assertEqual(self.stack_object_empty.size_stack(), 0)
+        self.assertEqual(self.stack_object_part_full.size_stack(), 1)
+        self.assertEqual(self.stack_object_full.size_stack(), 3)
