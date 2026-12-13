@@ -14,8 +14,10 @@ class Stack:
             new_node = Node(data)
             new_node.next_node = self.top  # та вершина которая была
             self.top = new_node  # переназначаем вершину
+            return True
         else:
             print("Stack overflow")
+            return False
 
     def pop(self):
         if self.top:
