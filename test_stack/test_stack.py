@@ -50,3 +50,8 @@ class TestStack(unittest.TestCase):
         self.assertEqual(self.stack_object_full.get_data(1), self.stack_test_data[1])
         self.assertEqual(self.stack_object_empty.get_data(1), 'Out of range')
 
+    def test_08_counter_int(self):
+        for data in self.stack_test_data:
+            self.stack_object_empty.push(data)
+
+        self.assertEqual(self.stack_object_empty.counter_int(), 3)
