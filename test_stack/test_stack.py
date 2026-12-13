@@ -4,6 +4,7 @@ from Stack import Stack, Node
 
 
 class TestStack(unittest.TestCase):
+
     def setUp(self):
         self.stack_test_data = ('1', 2.5, None, (), 'sta', False, ['test'], 3, 3, 5)
         self.stack_object_empty = Stack(stack_size=len(self.stack_test_data))
@@ -33,7 +34,6 @@ class TestStack(unittest.TestCase):
             self.assertEqual(self.stack_object_full.pop(), self.stack_test_data[i])
 
         self.assertIsNone(self.stack_object_empty.pop())
-        # TODO
 
     def test_04_is_empty(self):
         self.assertIs(self.stack_object_empty.is_empty(), True)
