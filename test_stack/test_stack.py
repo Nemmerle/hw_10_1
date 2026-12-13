@@ -46,3 +46,7 @@ class TestStack(unittest.TestCase):
         self.stack_object_full.clear_stack()
         self.assertEqual(self.stack_object_full.size_stack(), 0)
 
+    def test_07_get_data(self):
+        self.assertEqual(self.stack_object_full.get_data(1), self.stack_test_data[1])
+        self.assertEqual(self.stack_object_empty.get_data(1), 'Out of range')
+
