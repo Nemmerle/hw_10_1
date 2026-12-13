@@ -26,3 +26,11 @@ class TestStack(unittest.TestCase):
             self.assertEqual(self.stack_object_empty.size_stack(), counter)
             counter += 1
         # TODO
+
+    def test_03_pop(self):
+        for i in range(2, -1, -1):
+            self.assertEqual(self.stack_object_full.pop(), self.stack_test_data[i])
+
+        self.assertIsNone(self.stack_object_empty.pop())
+        # TODO
+
